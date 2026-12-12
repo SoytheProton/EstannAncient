@@ -20,7 +20,7 @@ using MegaCrit.Sts2.Core.Rooms;
 namespace EstannAncient.EstannAncientCode.Relics;
 
 [Pool(typeof(EventRelicPool))]
-public class NameTwo : EstannAncientRelic
+public class Harpoon : EstannAncientRelic
 {
     public override RelicRarity Rarity =>
         RelicRarity.Ancient;

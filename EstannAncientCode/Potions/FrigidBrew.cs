@@ -14,7 +14,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 namespace EstannAncient.EstannAncientCode.Potions;
 
 [Pool(typeof(EventPotionPool))]
-public class FakeBufferPotion : CustomPotionModel
+public class FrigidBrew : CustomPotionModel
 {
     public override PotionRarity Rarity => PotionRarity.Event;
     public override PotionUsage Usage => PotionUsage.CombatOnly;

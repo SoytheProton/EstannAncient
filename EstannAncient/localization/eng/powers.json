@@ -1,3 +1,5 @@
 {
-  
+  "ESTANNANCIENT-AIR_SHEATHING_POWER.description": "Whenever you play an Attack this turn, add its damage to [gold]Expel[/gold] and [gold]Exhaust[/gold] it.",
+  "ESTANNANCIENT-AIR_SHEATHING_POWER.smartDescription": "Whenever you play an Attack this turn, add its damage to [gold]Expel[/gold] and [gold]Exhaust[/gold] it.",
+  "ESTANNANCIENT-AIR_SHEATHING_POWER.title": "Air Sheathing"
 }

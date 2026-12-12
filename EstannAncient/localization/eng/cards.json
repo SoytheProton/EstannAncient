@@ -1,3 +1,10 @@
 {
-  
+  "ESTANNANCIENT-GUNGNIR_IMMOMAGE.description": "Deal {CalculatedDamage:diff()} damage.\nDeals {ExtraDamage:diff()} additional damage for each card played this turn.\nApply {WeakPower:diff} [gold]Weak[/gold].",
+  "ESTANNANCIENT-GUNGNIR_IMMOMAGE.title": "Gungnir Immomage",
+
+  "ESTANNANCIENT-AIR_SHEATHING.description": "Whenever you play an Attack this turn, add its damage to [gold]Expel[/gold] and [gold]Exhaust[/gold] it. [gold]Transform[/gold] this into [gold]{IfUpgraded:show:Expel+|Expel}[/gold] and return it to your [gold]Hand[/gold].",
+  "ESTANNANCIENT-AIR_SHEATHING.title": "Air Sheathing",
+
+  "ESTANNANCIENT-EXPEL.description": "Deal {Damage:diff()} damage.",
+  "ESTANNANCIENT-EXPEL.title": "Expel"
 }

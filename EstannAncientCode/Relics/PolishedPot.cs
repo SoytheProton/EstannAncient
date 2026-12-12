@@ -12,15 +12,15 @@ using MegaCrit.Sts2.Core.Rooms;
 namespace EstannAncient.EstannAncientCode.Relics;
 
 [Pool(typeof(EventRelicPool))]
-public class NameOne : EstannAncientRelic
+public class PolishedPot : EstannAncientRelic
 {
     public override RelicRarity Rarity =>
         RelicRarity.Ancient;
 
     public override bool HasUponPickupEffect => true;
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new ("PotionSlots", 1M), new ("Potions", 2M), new StringVar("PotionName", ModelDb.Potion<FakeBufferPotion>().Title.GetFormattedText())];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPotion<FakeBufferPotion>(), HoverTipFactory.FromPower<BufferPower>(), HoverTipFactory.FromPower<FrailPower>()];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new ("PotionSlots", 1M), new ("Potions", 2M), new StringVar("PotionName", ModelDb.Potion<FrigidBrew>().Title.GetFormattedText())];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPotion<FrigidBrew>(), HoverTipFactory.FromPower<BufferPower>(), HoverTipFactory.FromPower<FrailPower>()];
 
     public override async Task AfterObtained()
     {
@@ -34,7 +34,7 @@ public class NameOne : EstannAncientRelic
         Flash();
         for (var i = 0; i < DynamicVars["Potions"].IntValue; i++)
         {
-            await PotionCmd.TryToProcure(ModelDb.Potion<FakeBufferPotion>().ToMutable(), Owner);
+            await PotionCmd.TryToProcure(ModelDb.Potion<FrigidBrew>().ToMutable(), Owner);
         }
     }
 }

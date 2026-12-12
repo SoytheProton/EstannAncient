@@ -14,7 +14,7 @@ using MegaCrit.Sts2.Core.Models.RelicPools;
 namespace EstannAncient.EstannAncientCode.Relics;
 
 [Pool(typeof(EventRelicPool))]
-public class NameFive : EstannAncientRelic
+public class AcupunctureNeedles : EstannAncientRelic
 {
     public override RelicRarity Rarity =>
         RelicRarity.Ancient;
@@ -33,7 +33,7 @@ public class NameFive : EstannAncientRelic
         IReadOnlyList<Creature> participants,
         ICombatState combatState)
     {
-        if (!participants.Contains(Owner.Creature))
+        if (!participants.Contains(Owner.Creature) || Owner.PlayerCombatState.TurnNumber > 1)
             return;
         await PowerCmd.Apply<DoubleDamagePower>(new ThrowingPlayerChoiceContext(), Owner.Creature, 1, Owner.Creature, null);
     }

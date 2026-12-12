@@ -42,13 +42,14 @@ public class EstannAncient : CustomAncientModel
 
         new(
             MakePool(
-                AncientOption<NameOne>(), 
-                AncientOption<NameTwo>(),
+                AncientOption<PolishedPot>(), 
+                AncientOption<Harpoon>(),
                 AncientOption<NameSix>()),
             MakeCharacterPool(),
             MakePool(
-                AncientOption<NameFive>(),
-                AncientOption<NameSeven>()
+                AncientOption<AcupunctureNeedles>(),
+                AncientOption<NameSeven>(),
+                AncientOption<SteelMold>()
             ));
 
     public override Color ButtonColor => new(0.05f, 0.05f, 0.15f, 0.8f);
@@ -65,7 +66,7 @@ public class EstannAncient : CustomAncientModel
         // will need to change BaseCharacterRelic to a more dynamic system to allow for custom relics.
         // The Anchors mentioned here are meant to be the generic relics.
         
-        var list = new WeightedList<AncientOption> { AncientOption<NameEight>() };
+        var list = new WeightedList<AncientOption> { AncientOption<NameEight>(), AncientOption<AuraCycle>() };
 
         /*if (Owner == null || IsCanonical)
         {
