@@ -35,5 +35,21 @@
   "ESTANNANCIENT-NAME_EIGHT.description": "Upon pickup, [gold]Enchant[/gold] an Attack or Skill that doesn't [gold]Exhaust[/gold] with [purple]{EnchantmentName}[/purple].",
   "ESTANNANCIENT-NAME_EIGHT.eventDescription": "[gold]Enchant[/gold] an Attack or Skill that doesn't [gold]Exhaust[/gold] with [purple]{EnchantmentName}[/purple].",
   "ESTANNANCIENT-NAME_EIGHT.flavor": "",
-  "ESTANNANCIENT-NAME_EIGHT.title": "Name Eight"
+  "ESTANNANCIENT-NAME_EIGHT.title": "Name Eight",
+
+  "ESTANNANCIENT-OFFCLASS_ONE.description": "At the start of your turn, the last card Type you played costs [blue]{Energy}[/blue] less {energyPrefix:energyIcons(1)} the next time you play it this turn.",
+  "ESTANNANCIENT-OFFCLASS_ONE.flavor": "",
+  "ESTANNANCIENT-OFFCLASS_ONE.title": "Offclass One",
+
+  "ESTANNANCIENT-OFFCLASS_TWO.description": "Whenever you play a card containing \"Strike\" or \"Defend\", draw [blue]{Cards}[/blue] card and deal [blue]{Damage}[/blue] to a random enemy.",
+  "ESTANNANCIENT-OFFCLASS_TWO.flavor": "",
+  "ESTANNANCIENT-OFFCLASS_TWO.title": "Offclass Two",
+
+  "ESTANNANCIENT-IRONCLAD_ONE.description": "Whenever you [gold]Exhaust[/gold] a card, a random card in your [gold]Draw Pile[/gold] costs [blue]{Energy}[/blue] less {energyPrefix:energyIcons(1)} until played.",
+  "ESTANNANCIENT-IRONCLAD_ONE.flavor": "",
+  "ESTANNANCIENT-IRONCLAD_ONE.title": "Ironclad One",
+
+  "ESTANNANCIENT-SILENT_ONE.description": "Upon pickup, [gold]Enchant[/gold] up to [blue]{Cards}[/blue] cards with [purple]{EnchantmentName}[/purple] [blue]{PoisonPower}[/blue].",
+  "ESTANNANCIENT-SILENT_ONE.flavor": "",
+  "ESTANNANCIENT-SILENT_ONE.title": "Silent One"
 }

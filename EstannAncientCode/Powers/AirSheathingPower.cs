@@ -45,15 +45,15 @@ public class AirSheathingPower : EstannAncientPower
         await CardCmd.Exhaust(choiceContext, card);
     }
     
-      public override async Task AfterSideTurnEnd(
+    public override async Task AfterSideTurnEnd(
         PlayerChoiceContext choiceContext,
         CombatSide side,
         IEnumerable<Creature> participants)
-      {
+    {
         if (!participants.Contains(Owner))
-          return;
+            return;
         await PowerCmd.Remove(this);
-      }
+    }
 
     private class Data
     {

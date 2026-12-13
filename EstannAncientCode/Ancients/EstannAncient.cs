@@ -1,42 +1,64 @@
 ﻿using BaseLib.Abstracts;
 using BaseLib.Extensions;
 using BaseLib.Utils;
+using EstannAncient.EstannAncientCode.CrossModCompatability;
 using EstannAncient.EstannAncientCode.Relics;
+using EstannAncient.EstannAncientCode.Utils;
 using Godot;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Characters;
-using MegaCrit.Sts2.Core.Models.Relics;
 
 namespace EstannAncient.EstannAncientCode.Ancients;
 
 public class EstannAncient : CustomAncientModel
 {
-    private static Dictionary<ModelId, (AncientOption,AncientOption)> BaseCharacterRelics => new()
+    private static Dictionary<ModelId, (ModelId,ModelId?)> BaseCharacterRelics => new()
         {
             {
                 ModelDb.Character<Ironclad>().Id,
-                (AncientOption<Anchor>(), AncientOption<Anchor>())
+                (ModelDb.Relic<IroncladOne>().Id, null)
             },
             {
                 ModelDb.Character<Silent>().Id,
-                (AncientOption<Anchor>(), AncientOption<Anchor>())
-            },
+                (ModelDb.Relic<SilentOne>().Id, null)
+            }/*,
             {
                 ModelDb.Character<Regent>().Id,
-                (AncientOption<Anchor>(), AncientOption<Anchor>())
+                (ModelDb.Relic<Anchor>().Id, ModelDb.Relic<Anchor>().Id)
             },
             {
                 ModelDb.Character<Necrobinder>().Id,
-                (AncientOption<Anchor>(), AncientOption<Anchor>())
+                (ModelDb.Relic<Anchor>().Id, ModelDb.Relic<Anchor>().Id)
             },
             {
                 ModelDb.Character<Defect>().Id,
-                (AncientOption<Anchor>(), AncientOption<Anchor>())
-            }
+                (ModelDb.Relic<Anchor>().Id, ModelDb.Relic<Anchor>().Id)
+            }*/
         };
 
-    private static Dictionary<ModelId, (AncientOption,AncientOption)>? _characterRelics;
+    // First value is Relic, 2nd is character.
+    private static Dictionary<ModelId, ModelId>? _characterRelics;
+
+    private static Dictionary<ModelId, ModelId> CharacterRelics
+    {
+        get
+        {
+            if (_characterRelics == null)
+            {
+                _characterRelics = new Dictionary<ModelId, ModelId>();
+                foreach (var kv in BaseCharacterRelics)
+                {
+                    _characterRelics.Add(kv.Value.Item1, kv.Key);
+                    // _characterRelics.Add(kv.Value.Item2, kv.Key);
+                }
+                foreach (var kv in CustomEstannRelicsExtension.CustomEstannRelics)
+                {
+                    _characterRelics.Add(kv.Key, kv.Value);
+                }
+            }
+            return _characterRelics;
+        }
+    }
     
     protected override OptionPools MakeOptionPools =>
 
@@ -63,34 +85,31 @@ public class EstannAncient : CustomAncientModel
 
     private WeightedList<AncientOption> MakeCharacterPool()
     {
-        // will need to change BaseCharacterRelic to a more dynamic system to allow for custom relics.
-        // The Anchors mentioned here are meant to be the generic relics.
-        
-        var list = new WeightedList<AncientOption> { AncientOption<NameEight>(), AncientOption<AuraCycle>() };
+        var list = new WeightedList<AncientOption> { /*AncientOption<NameEight>(), AncientOption<AuraCycle>()*/ };
 
-        /*if (Owner == null || IsCanonical)
+        if (Owner == null || IsCanonical)
         {
-            foreach (var tuple in BaseCharacterRelics.Select(kv => kv.Value))
+            foreach (var kv in CharacterRelics)
             {
-                list.Add(tuple.Item1);
-                list.Add(tuple.Item2);
+                list.Add(new AncientOptionFromRelic(ModelDb.GetById<RelicModel>(kv.Key)));
             }
-            list.Add(AncientOption<Anchor>());
-            list.Add(AncientOption<Anchor>());
+            list.Add(AncientOption<OffclassOne>());
+            list.Add(AncientOption<OffclassTwo>());
         }
         else
         {
-            if (BaseCharacterRelics.TryGetValue(Owner.Character.Id, out var tuple))
+            var relics = CharacterRelics.Where(kv => kv.Value == Owner.Character.Id).Select(kv => ModelDb.GetById<RelicModel>(kv.Key)).ToList();
+            if (relics.Count != 0)
             {
-                list.Add(tuple.Item1);
-                list.Add(tuple.Item2);
+                foreach(var relic in relics)
+                    list.Add(new AncientOptionFromRelic(relic));
             }
             else
             {
-                list.Add(AncientOption<Anchor>());
-                list.Add(AncientOption<Anchor>());
+                list.Add(AncientOption<OffclassOne>());
+                list.Add(AncientOption<OffclassTwo>());
             }
-        }*/
+        }
         
         return list;
     }

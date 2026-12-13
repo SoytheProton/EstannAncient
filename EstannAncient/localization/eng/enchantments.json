@@ -5,5 +5,9 @@
 
   "ESTANNANCIENT-TWO_ENCHANTMENT.description": "This card has [gold]Exhaust[/gold]. When played, draw [blue]{Cards}[/blue] {Cards:plural:card|cards}.",
   "ESTANNANCIENT-TWO_ENCHANTMENT.extraCardText": "Draw [blue]{Cards}[/blue] {Cards:plural:card|cards}.",
-  "ESTANNANCIENT-TWO_ENCHANTMENT.title": "Two"
+  "ESTANNANCIENT-TWO_ENCHANTMENT.title": "Two",
+
+  "ESTANNANCIENT-FANGED_ENCHANTMENT.description": "This card applies [blue]{Amount}[/blue] [gold]Poison[/gold] to ALL enemies.",
+  "ESTANNANCIENT-FANGED_ENCHANTMENT.extraCardText": "Apply {Amount} [gold]Poison[/gold] to ALL enemies.",
+  "ESTANNANCIENT-FANGED_ENCHANTMENT.title": "Fanged"
 }

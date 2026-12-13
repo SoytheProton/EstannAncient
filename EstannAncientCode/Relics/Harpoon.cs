@@ -29,7 +29,7 @@ public class Harpoon : EstannAncientRelic
 
     public override bool HasUponPickupEffect => true;
 
-    public bool WasUsed
+    private bool WasUsed
     {
         get => _wasUsed;
         set
@@ -47,15 +47,11 @@ public class Harpoon : EstannAncientRelic
     public override async Task AfterObtained()
     {
         var enchantment = ModelDb.Enchantment<TwoEnchantment>();
-        var list = PileType.Deck.GetPile(Owner).Cards.Where(enchantment.CanEnchant).ToList();
-        var prefs = new CardSelectorPrefs(CardSelectorPrefs.EnchantSelectionPrompt, DynamicVars.Cards.IntValue);
-        foreach (var card in await CardSelectCmd.FromDeckForEnchantment(list.UnstableShuffle(Owner.RunState.Rng.Niche).ToList(), enchantment, 1, prefs))
+        var prefs = new CardSelectorPrefs(CardSelectorPrefs.EnchantSelectionPrompt, 0, DynamicVars.Cards.IntValue);
+        foreach (var card in await CardSelectCmd.FromDeckForEnchantment(Owner, enchantment, 2, prefs))
         {
             CardCmd.Enchant<TwoEnchantment>(card, 1M);
-            var child = NCardEnchantVfx.Create(card);
-            if (child == null)
-                continue;
-            NRun.Instance?.GlobalUi.CardPreviewContainer.AddChildSafely(child);
+            CardCmd.Preview(card);
         }
     }
     
@@ -64,7 +60,7 @@ public class Harpoon : EstannAncientRelic
         CardModel card,
         bool _)
     {
-        if(card.Owner != Owner || Owner.PlayerCombatState == null)
+        if(WasUsed || card.Owner != Owner || Owner.PlayerCombatState == null)
             return;
         if (Owner.PlayerCombatState.AllCards.Any(c => c is { Pile.Type: not PileType.Exhaust, Enchantment: TwoEnchantment }))
             return;

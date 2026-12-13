@@ -30,16 +30,12 @@ public class NameEight : EstannAncientRelic
     public override async Task AfterObtained()
     {
         var enchantment = ModelDb.Enchantment<EightEnchantment>();
-        var list = PileType.Deck.GetPile(Owner).Cards.Where(enchantment.CanEnchant).ToList();
         var prefs = new CardSelectorPrefs(CardSelectorPrefs.EnchantSelectionPrompt, 1);
-        var card = (await CardSelectCmd.FromDeckForEnchantment(list.UnstableShuffle(Owner.RunState.Rng.Niche).ToList(), enchantment, 1, prefs)).FirstOrDefault();
-        if (card == null)
-            return;
-        CardCmd.Enchant<EightEnchantment>(card, 1M);
-        var child = NCardEnchantVfx.Create(card);
-        if (child == null)
-            return;
-        NRun.Instance?.GlobalUi.CardPreviewContainer.AddChildSafely(child);
+        foreach (var card in await CardSelectCmd.FromDeckForEnchantment(Owner, enchantment, 2, prefs))
+        {
+            CardCmd.Enchant<EightEnchantment>(card, 1M);
+            CardCmd.Preview(card);
+        }
     }
     
     protected override bool RelicAllowedToSpawn(Player owner)
