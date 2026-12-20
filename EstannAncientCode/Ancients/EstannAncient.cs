@@ -65,8 +65,8 @@ public class EstannAncient : CustomAncientModel
         new(
             MakePool(
                 AncientOption<PolishedPot>(), 
-                AncientOption<Harpoon>(),
-                AncientOption<NameSix>()),
+                AncientOption<SailorsKnot>(),
+                AncientOption<PaperFans>()),
             MakeCharacterPool(),
             MakePool(
                 AncientOption<AcupunctureNeedles>(),

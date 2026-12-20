@@ -20,7 +20,7 @@ using MegaCrit.Sts2.Core.Rooms;
 namespace EstannAncient.EstannAncientCode.Relics;
 
 [Pool(typeof(EventRelicPool))]
-public class Harpoon : EstannAncientRelic
+public class SailorsKnot : EstannAncientRelic
 {
     public override RelicRarity Rarity =>
         RelicRarity.Ancient;
@@ -41,13 +41,13 @@ public class Harpoon : EstannAncientRelic
         }
     }
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new StringVar("EnchantmentName", ModelDb.Enchantment<TwoEnchantment>().Title.GetFormattedText()), new CardsVar(5), new ("Power", 1)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new StringVar("EnchantmentName", ModelDb.Enchantment<TwoEnchantment>().Title.GetFormattedText()), new CardsVar(4), new ("Power", 3)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [..HoverTipFactory.FromEnchantment<TwoEnchantment>(), HoverTipFactory.FromPower<StrengthPower>(), HoverTipFactory.FromPower<DexterityPower>()];
 
     public override async Task AfterObtained()
     {
         var enchantment = ModelDb.Enchantment<TwoEnchantment>();
-        var prefs = new CardSelectorPrefs(CardSelectorPrefs.EnchantSelectionPrompt, 0, DynamicVars.Cards.IntValue);
+        var prefs = new CardSelectorPrefs(CardSelectorPrefs.EnchantSelectionPrompt, DynamicVars.Cards.IntValue);
         foreach (var card in await CardSelectCmd.FromDeckForEnchantment(Owner, enchantment, 2, prefs))
         {
             CardCmd.Enchant<TwoEnchantment>(card, 1M);

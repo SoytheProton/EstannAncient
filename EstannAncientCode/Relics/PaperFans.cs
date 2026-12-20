@@ -9,13 +9,15 @@ using MegaCrit.Sts2.Core.Models.RelicPools;
 using MegaCrit.Sts2.Core.Nodes.Screens.Map;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
+using MegaCrit.Sts2.Core.Saves.Runs;
 
 namespace EstannAncient.EstannAncientCode.Relics;
 
 [Pool(typeof(EventRelicPool))]
-public class NameSix : EstannAncientRelic
+public class PaperFans : EstannAncientRelic
 {
     private bool _hasFreePurchase;
+    private int _triggeredOnFloor;
     
     public override RelicRarity Rarity =>
         RelicRarity.Ancient;
@@ -31,6 +33,17 @@ public class NameSix : EstannAncientRelic
         }
     }
 
+    [SavedProperty]
+    private int TriggeredOnFloor
+    {
+        get => _triggeredOnFloor;
+        set
+        {
+            AssertMutable();
+            _triggeredOnFloor = value;
+        }
+    }
+
     public override bool HasUponPickupEffect => true;
     
     protected override IEnumerable<DynamicVar> CanonicalVars => [new ("Purchase", 1)];
@@ -38,14 +51,16 @@ public class NameSix : EstannAncientRelic
 
     
     // map code courtesy of The Brute because I was not gonna bother figuring out how to do this myself.
+    // update: i had to bother figuring out how to do it myself. still a decent bit copied though.
     public override Task AfterObtained()
     {
         var runState = Owner.RunState;
         if (runState.Map == null)
             return Task.CompletedTask;
 
-        var count = runState.Players.Count(p => p.GetRelic<NameSix>() != null);
+        var count = runState.Players.Count(p => p.GetRelic<PaperFans>() != null);
         runState.Map = new NameSixMap(count, runState.Map);
+        TriggeredOnFloor = runState.CurrentActIndex;
         NMapScreen.Instance?.SetMap(runState.Map, runState.Rng.Seed, false);
         Flash();
         return Task.CompletedTask;
@@ -53,11 +68,15 @@ public class NameSix : EstannAncientRelic
     
     public override ActMap ModifyGeneratedMapLate(IRunState runState, ActMap map, int actIndex)
     {
-        var relicCount = runState.Players.Count(player => player.GetRelic<NameSix>() != null);
+        if (TriggeredOnFloor == runState.CurrentActIndex)
+            return map;
+        
+        var relicCount = runState.Players.Count(player => player.GetRelic<PaperFans>() != null);
         if (relicCount <= 0)
             return map;
         
         Flash();
+        TriggeredOnFloor = runState.CurrentActIndex;
         return new NameSixMap(relicCount, map);
     }
     

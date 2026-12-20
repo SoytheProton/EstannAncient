@@ -4,10 +4,10 @@
   "ESTANNANCIENT-POLISHED_POT.flavor": "",
   "ESTANNANCIENT-POLISHED_POT.title": "Polished Pot",
 
-  "ESTANNANCIENT-HARPOON.description": "Upon pickup, [gold]Enchant[/gold] up to [blue]{Cards}[/blue] Attacks or Skills with [purple]{EnchantmentName}[/purple]. The first time you [gold]Exhaust[/gold] all [purple]{EnchantmentName}[/purple] cards each combat, gain [blue]{Power}[/blue] [gold]Strength[/gold] and [blue]{Power}[/blue] [gold]Dexterity[/gold].",
-  "ESTANNANCIENT-HARPOON.eventDescription": "[gold]Enchant[/gold] up to [blue]{Cards}[/blue] Attacks or Skills with [purple]{EnchantmentName}[/purple].\nThe first time you [gold]Exhaust[/gold] all [purple]{EnchantmentName}[/purple] cards each combat, gain [blue]{Power}[/blue] [gold]Strength[/gold] and [blue]{Power}[/blue] [gold]Dexterity[/gold].",
-  "ESTANNANCIENT-HARPOON.flavor": "",
-  "ESTANNANCIENT-HARPOON.title": "Harpoon",
+  "ESTANNANCIENT-SAILORS_KNOT.description": "Upon pickup, [gold]Enchant[/gold] [blue]{Cards}[/blue] Attacks or Skills with [purple]{EnchantmentName}[/purple]. The first time you [gold]Exhaust[/gold] all [purple]{EnchantmentName}[/purple] cards each combat, gain [blue]{Power}[/blue] [gold]Strength[/gold] and [blue]{Power}[/blue] [gold]Dexterity[/gold].",
+  "ESTANNANCIENT-SAILORS_KNOT.eventDescription": "[gold]Enchant[/gold] [blue]{Cards}[/blue] Attacks or Skills with [purple]{EnchantmentName}[/purple].\nThe first time you [gold]Exhaust[/gold] all [purple]{EnchantmentName}[/purple] cards each combat, gain [blue]{Power}[/blue] [gold]Strength[/gold] and [blue]{Power}[/blue] [gold]Dexterity[/gold].",
+  "ESTANNANCIENT-SAILORS_KNOT.flavor": "",
+  "ESTANNANCIENT-SAILORS_KNOT.title": "Sailor's Knot",
 
   "ESTANNANCIENT-AURA_CYCLE.description": "Upon pickup, add [blue]1[/blue] [gold]Air Sheathing[/gold] to your [gold]Deck[/gold].",
   "ESTANNANCIENT-AURA_CYCLE.eventDescription": "Add [blue]1[/blue] [gold]Air Sheathing[/gold] to your [gold]Deck[/gold].",
@@ -24,9 +24,9 @@
   "ESTANNANCIENT-ACUPUNCTURE_NEEDLES.flavor": "",
   "ESTANNANCIENT-ACUPUNCTURE_NEEDLES.title": "Acupuncture Needles",
 
-  "ESTANNANCIENT-NAME_SIX.description": "Maps contain an additional [gold]Shop[/gold] before the final [gold]Rest Site[/gold]. The first purchase each shop is free.",
-  "ESTANNANCIENT-NAME_SIX.flavor": "",
-  "ESTANNANCIENT-NAME_SIX.title": "Name Six",
+  "ESTANNANCIENT-PAPER_FANS.description": "Maps contain an additional [gold]Shop[/gold] before the final [gold]Rest Site[/gold]. The first purchase each [gold]Merchant[/gold] is free.",
+  "ESTANNANCIENT-PAPER_FANS.flavor": "",
+  "ESTANNANCIENT-PAPER_FANS.title": "Paper Fans",
 
   "ESTANNANCIENT-NAME_SEVEN.description": "Whenever you play an Attack while you have [gold]Block[/gold], take [blue]{BlockRemoval}[/blue] damage to gain [blue]{StrengthPower}[/blue] [gold]Strength[/gold].",
   "ESTANNANCIENT-NAME_SEVEN.flavor": "",
