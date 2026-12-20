@@ -1,4 +1,4 @@
 {
-  "ESTANNANCIENT-FRIGID_BREW.description": "Gain [blue]{BufferPower}[/blue] [gold]Buffer[/gold] and [blue]{FrailPower}[/blue] [gold]Frail[/gold].",
+  "ESTANNANCIENT-FRIGID_BREW.description": "Gain [blue]{Block}[/blue] [gold]Block[/gold] and [blue]{FrailPower}[/blue] [gold]Frail[/gold]. Blocked attack damage is reflected to your attacker this turn.",
   "ESTANNANCIENT-FRIGID_BREW.title": "Frigid Brew"
 }

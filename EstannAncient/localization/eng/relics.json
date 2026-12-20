@@ -1,6 +1,6 @@
 {
-  "ESTANNANCIENT-POLISHED_POT.description": "Upon pickup, gain [blue]{PotionSlots}[/blue] potion slot. Whenever you enter a [gold]Rest Site[/gold], procure [blue]{Potions}[/blue] [gold]{PotionName}[/gold].",
-  "ESTANNANCIENT-POLISHED_POT.eventDescription": "Gain [blue]{PotionSlots}[/blue] potion slot. Whenever you enter a [gold]Rest Site[/gold], procure [blue]{Potions}[/blue] [gold]{PotionName}[/gold].",
+  "ESTANNANCIENT-POLISHED_POT.description": "Upon pickup, gain [blue]{PotionSlots}[/blue] potion slot. Whenever you enter a [gold]Rest Site[/gold], procure a [gold]{PotionName}[/gold].",
+  "ESTANNANCIENT-POLISHED_POT.eventDescription": "Gain [blue]{PotionSlots}[/blue] potion slot. Whenever you enter a [gold]Rest Site[/gold], procure a [gold]{PotionName}[/gold].",
   "ESTANNANCIENT-POLISHED_POT.flavor": "",
   "ESTANNANCIENT-POLISHED_POT.title": "Polished Pot",
 
@@ -19,8 +19,8 @@
   "ESTANNANCIENT-STEEL_MOLD.flavor": "",
   "ESTANNANCIENT-STEEL_MOLD.title": "Steel Mold",
   
-  "ESTANNANCIENT-ACUPUNCTURE_NEEDLES.description": "At the start of each combat, draw [blue]{Cards}[/blue] additional {Cards:plural:card|cards} and Attacks deal double damage this turn. At the start of your [blue]2nd[/blue] turn, gain [blue]{Power}[/blue] [gold]Weak[/gold] and [blue]{Power}[/blue] [gold]Frail[/gold].",
-  "ESTANNANCIENT-ACUPUNCTURE_NEEDLES.eventDescription": "At the start of each combat, draw [blue]{Cards}[/blue] additional {Cards:plural:card|cards} and Attacks deal double damage this turn.\nAt the start of your [blue]2nd[/blue] turn, gain [blue]{Power}[/blue] [gold]Weak[/gold] and [blue]{Power}[/blue] [gold]Frail[/gold].",
+  "ESTANNANCIENT-ACUPUNCTURE_NEEDLES.description": "At the start of each combat, draw [blue]{Cards}[/blue] additional {Cards:plural:card|cards} and Attacks deal double damage this turn. At the start of your [blue]2nd[/blue] turn, gain [blue]{Power}[/blue] [gold]Weak[/gold].",
+  "ESTANNANCIENT-ACUPUNCTURE_NEEDLES.eventDescription": "At the start of each combat, draw [blue]{Cards}[/blue] additional {Cards:plural:card|cards} and Attacks deal double damage this turn.\nAt the start of your [blue]2nd[/blue] turn, gain [blue]{Power}[/blue] [gold]Weak[/gold].",
   "ESTANNANCIENT-ACUPUNCTURE_NEEDLES.flavor": "",
   "ESTANNANCIENT-ACUPUNCTURE_NEEDLES.title": "Acupuncture Needles",
 
@@ -28,14 +28,14 @@
   "ESTANNANCIENT-PAPER_FANS.flavor": "",
   "ESTANNANCIENT-PAPER_FANS.title": "Paper Fans",
 
-  "ESTANNANCIENT-NAME_SEVEN.description": "Whenever you play an Attack while you have [gold]Block[/gold], take [blue]{BlockRemoval}[/blue] damage to gain [blue]{StrengthPower}[/blue] [gold]Strength[/gold].",
-  "ESTANNANCIENT-NAME_SEVEN.flavor": "",
-  "ESTANNANCIENT-NAME_SEVEN.title": "Name Seven",
+  "ESTANNANCIENT-OBSIDIAN_DAGGER.description": "Whenever you play an Attack while you have [gold]Block[/gold], take [blue]{BlockRemoval}[/blue] damage to gain [blue]{StrengthPower}[/blue] [gold]Strength[/gold].",
+  "ESTANNANCIENT-OBSIDIAN_DAGGER.flavor": "",
+  "ESTANNANCIENT-OBSIDIAN_DAGGER.title": "Obsidian Dagger",
   
-  "ESTANNANCIENT-NAME_EIGHT.description": "Upon pickup, [gold]Enchant[/gold] an Attack or Skill that doesn't [gold]Exhaust[/gold] with [purple]{EnchantmentName}[/purple].",
-  "ESTANNANCIENT-NAME_EIGHT.eventDescription": "[gold]Enchant[/gold] an Attack or Skill that doesn't [gold]Exhaust[/gold] with [purple]{EnchantmentName}[/purple].",
-  "ESTANNANCIENT-NAME_EIGHT.flavor": "",
-  "ESTANNANCIENT-NAME_EIGHT.title": "Name Eight",
+  "ESTANNANCIENT-SHEARING_WHIP.description": "Upon pickup, [gold]Enchant[/gold] an Attack or Skill that doesn't [gold]Exhaust[/gold] with [purple]{EnchantmentName}[/purple].",
+  "ESTANNANCIENT-SHEARING_WHIP.eventDescription": "[gold]Enchant[/gold] an Attack or Skill that doesn't [gold]Exhaust[/gold] with [purple]{EnchantmentName}[/purple].",
+  "ESTANNANCIENT-SHEARING_WHIP.flavor": "",
+  "ESTANNANCIENT-SHEARING_WHIP.title": "Shearing Whip",
 
   "ESTANNANCIENT-OFFCLASS_ONE.description": "At the start of your turn, the last card Type you played costs [blue]{Energy}[/blue] less {energyPrefix:energyIcons(1)} the next time you play it this turn.",
   "ESTANNANCIENT-OFFCLASS_ONE.flavor": "",
@@ -82,7 +82,7 @@
   "ESTANNANCIENT-DEFECT_ONE.flavor": "",
   "ESTANNANCIENT-DEFECT_ONE.title": "Defect One",
 
-  "ESTANNANCIENT-DEFECT_TWO.description": "At the start of each combat, shuffle [blue]{Cards}[/blue] [gold]Dazed[/gold] into your [gold]Draw Pile[/gold] and [gold]Discard Pile[/gold]. The first time you draw a Status each turn, [gold]Exhaust[/gold] it and gain [blue]{StrengthPower}[/blue] [gold]Strength[/gold].",
+  "ESTANNANCIENT-DEFECT_TWO.description": "At the start of each combat, shuffle [blue]{Cards}[/blue] [gold]Dazed[/gold] into your [gold]Draw Pile[/gold] and [gold]Discard Pile[/gold]. The first time you draw a Status each turn, gain [blue]{StrengthPower}[/blue] [gold]Strength[/gold].",
   "ESTANNANCIENT-DEFECT_TWO.flavor": "",
   "ESTANNANCIENT-DEFECT_TWO.title": "Defect Two"
 }

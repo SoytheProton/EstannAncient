@@ -41,16 +41,16 @@ public class SailorsKnot : EstannAncientRelic
         }
     }
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new StringVar("EnchantmentName", ModelDb.Enchantment<TwoEnchantment>().Title.GetFormattedText()), new CardsVar(4), new ("Power", 3)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [..HoverTipFactory.FromEnchantment<TwoEnchantment>(), HoverTipFactory.FromPower<StrengthPower>(), HoverTipFactory.FromPower<DexterityPower>()];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new StringVar("EnchantmentName", ModelDb.Enchantment<Severed>().Title.GetFormattedText()), new CardsVar(4), new ("Power", 3)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [..HoverTipFactory.FromEnchantment<Severed>(), HoverTipFactory.FromPower<StrengthPower>(), HoverTipFactory.FromPower<DexterityPower>()];
 
     public override async Task AfterObtained()
     {
-        var enchantment = ModelDb.Enchantment<TwoEnchantment>();
+        var enchantment = ModelDb.Enchantment<Severed>();
         var prefs = new CardSelectorPrefs(CardSelectorPrefs.EnchantSelectionPrompt, DynamicVars.Cards.IntValue);
         foreach (var card in await CardSelectCmd.FromDeckForEnchantment(Owner, enchantment, 2, prefs))
         {
-            CardCmd.Enchant<TwoEnchantment>(card, 1M);
+            CardCmd.Enchant<Severed>(card, 1M);
             CardCmd.Preview(card);
         }
     }
@@ -62,7 +62,7 @@ public class SailorsKnot : EstannAncientRelic
     {
         if(WasUsed || card.Owner != Owner || Owner.PlayerCombatState == null)
             return;
-        if (Owner.PlayerCombatState.AllCards.Any(c => c is { Pile.Type: not PileType.Exhaust, Enchantment: TwoEnchantment }))
+        if (Owner.PlayerCombatState.AllCards.Any(c => c is { Pile.Type: not PileType.Exhaust, Enchantment: Severed }))
             return;
         Flash();
         await PowerCmd.Apply<StrengthPower>(choiceContext, Owner.Creature, DynamicVars["Power"].IntValue, null, null);
@@ -79,6 +79,6 @@ public class SailorsKnot : EstannAncientRelic
     
     protected override bool RelicAllowedToSpawn(Player owner)
     {
-        return PileType.Deck.GetPile(owner).Cards.Any(ModelDb.Enchantment<TwoEnchantment>().CanEnchant);
+        return PileType.Deck.GetPile(owner).Cards.Any(ModelDb.Enchantment<Severed>().CanEnchant);
     }
 }

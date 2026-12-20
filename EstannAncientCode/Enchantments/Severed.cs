@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace EstannAncient.EstannAncientCode.Enchantments;
 
-public class TwoEnchantment : EstannAncientEnchantment
+public class Severed : EstannAncientEnchantment
 {
     public override bool HasExtraCardText => true;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1)];

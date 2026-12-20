@@ -12,7 +12,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace EstannAncient.EstannAncientCode.Relics;
 
 [Pool(typeof(EventRelicPool))]
-public class NameSeven : EstannAncientRelic
+public class ObsidianDagger : EstannAncientRelic
 {
     private const string BlockRemoval = "BlockRemoval";
     

@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace EstannAncient.EstannAncientCode.Enchantments;
 
-public class FangedEnchantment : EstannAncientEnchantment
+public class Fanged : EstannAncientEnchantment
 {
     public override bool HasExtraCardText => true;
     public override bool ShowAmount => true;

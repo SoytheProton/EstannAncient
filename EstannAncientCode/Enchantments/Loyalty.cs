@@ -5,7 +5,7 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace EstannAncient.EstannAncientCode.Enchantments;
 
-public class EightEnchantment : EstannAncientEnchantment
+public class Loyalty : EstannAncientEnchantment
 {
     public override bool HasExtraCardText => true;
     public override bool CanEnchant(CardModel card)

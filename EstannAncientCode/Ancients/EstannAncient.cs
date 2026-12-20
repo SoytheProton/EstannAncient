@@ -70,7 +70,7 @@ public class EstannAncient : CustomAncientModel
             MakeCharacterPool(),
             MakePool(
                 AncientOption<AcupunctureNeedles>(),
-                AncientOption<NameSeven>(),
+                AncientOption<ObsidianDagger>(),
                 AncientOption<SteelMold>()
             ));
 
@@ -85,7 +85,7 @@ public class EstannAncient : CustomAncientModel
 
     private WeightedList<AncientOption> MakeCharacterPool()
     {
-        var list = new WeightedList<AncientOption> { AncientOption<NameEight>(), AncientOption<AuraCycle>() };
+        var list = new WeightedList<AncientOption> { AncientOption<ShearingWhip>(), AncientOption<AuraCycle>() };
 
         if (Owner == null || IsCanonical)
         {

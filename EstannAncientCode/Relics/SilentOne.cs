@@ -21,22 +21,22 @@ public class SilentOne : EstannAncientRelic
 
     public override bool HasUponPickupEffect => true;
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new StringVar("EnchantmentName", ModelDb.Enchantment<FangedEnchantment>().Title.GetFormattedText()), new CardsVar(3), new PowerVar<PoisonPower>(2M)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [..HoverTipFactory.FromEnchantment<FangedEnchantment>(2)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new StringVar("EnchantmentName", ModelDb.Enchantment<Fanged>().Title.GetFormattedText()), new CardsVar(3), new PowerVar<PoisonPower>(2M)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [..HoverTipFactory.FromEnchantment<Fanged>(2)];
 
     public override async Task AfterObtained()
     {
-        var enchantment = ModelDb.Enchantment<FangedEnchantment>();
+        var enchantment = ModelDb.Enchantment<Fanged>();
         var prefs = new CardSelectorPrefs(CardSelectorPrefs.EnchantSelectionPrompt, 0, DynamicVars.Cards.IntValue);
         foreach (var card in await CardSelectCmd.FromDeckForEnchantment(Owner, enchantment, DynamicVars.Poison.IntValue, prefs))
         {
-            CardCmd.Enchant<FangedEnchantment>(card, DynamicVars.Poison.BaseValue);
+            CardCmd.Enchant<Fanged>(card, DynamicVars.Poison.BaseValue);
             CardCmd.Preview(card);
         }
     }
     
     protected override bool RelicAllowedToSpawn(Player owner)
     {
-        return PileType.Deck.GetPile(owner).Cards.Any(ModelDb.Enchantment<FangedEnchantment>().CanEnchant);
+        return PileType.Deck.GetPile(owner).Cards.Any(ModelDb.Enchantment<Fanged>().CanEnchant);
     }
 }

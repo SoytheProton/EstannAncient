@@ -10,6 +10,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.PotionPools;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.ValueProps;
 
 namespace EstannAncient.EstannAncientCode.Potions;
 
@@ -20,14 +21,15 @@ public class FrigidBrew : CustomPotionModel
     public override PotionUsage Usage => PotionUsage.CombatOnly;
     public override TargetType TargetType => TargetType.AnyPlayer;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<BufferPower>( 1M), new PowerVar<FrailPower>(3M)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(30M, ValueProp.Unpowered), new PowerVar<FrailPower>(3M)];
 
-    public override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BufferPower>(), HoverTipFactory.FromPower<FrailPower>()];
+    public override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(StaticHoverTip.Block), HoverTipFactory.FromPower<FrailPower>()];
     
     protected override async Task OnUse(PlayerChoiceContext choiceContext, Creature? target)
     {
         AssertValidForTargetedPotion(target);
-        await PowerCmd.Apply<BufferPower>(choiceContext, Owner.Creature, DynamicVars.Power<BufferPower>().BaseValue, Owner.Creature, null);
-        await PowerCmd.Apply<FrailPower>(choiceContext, Owner.Creature, DynamicVars.Power<FrailPower>().BaseValue, Owner.Creature, null);
+        await CreatureCmd.GainBlock(target, DynamicVars.Block, null);
+        await PowerCmd.Apply<ReflectPower>(choiceContext, target, 1, Owner.Creature, null);
+        await PowerCmd.Apply<FrailPower>(choiceContext, target, DynamicVars.Power<FrailPower>().BaseValue, Owner.Creature, null);
     }
 }

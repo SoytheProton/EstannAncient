@@ -19,8 +19,8 @@ public class PolishedPot : EstannAncientRelic
 
     public override bool HasUponPickupEffect => true;
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new ("PotionSlots", 1M), new ("Potions", 2M), new StringVar("PotionName", ModelDb.Potion<FrigidBrew>().Title.GetFormattedText())];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPotion<FrigidBrew>(), HoverTipFactory.FromPower<BufferPower>(), HoverTipFactory.FromPower<FrailPower>()];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new ("PotionSlots", 1M), new StringVar("PotionName", ModelDb.Potion<FrigidBrew>().Title.GetFormattedText())];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPotion<FrigidBrew>(), HoverTipFactory.Static(StaticHoverTip.Block), HoverTipFactory.FromPower<FrailPower>()];
 
     public override async Task AfterObtained()
     {
@@ -32,9 +32,6 @@ public class PolishedPot : EstannAncientRelic
         if (room is not RestSiteRoom)
             return;
         Flash();
-        for (var i = 0; i < DynamicVars["Potions"].IntValue; i++)
-        {
-            await PotionCmd.TryToProcure(ModelDb.Potion<FrigidBrew>().ToMutable(), Owner);
-        }
+        await PotionCmd.TryToProcure(ModelDb.Potion<FrigidBrew>().ToMutable(), Owner);
     }
 }

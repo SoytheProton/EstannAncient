@@ -17,29 +17,29 @@ using MegaCrit.Sts2.Core.Nodes.Vfx;
 namespace EstannAncient.EstannAncientCode.Relics;
 
 [Pool(typeof(EventRelicPool))]
-public class NameEight : EstannAncientRelic
+public class ShearingWhip : EstannAncientRelic
 {
     public override RelicRarity Rarity =>
         RelicRarity.Ancient;
 
     public override bool HasUponPickupEffect => true;
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new StringVar("EnchantmentName", ModelDb.Enchantment<EightEnchantment>().Title.GetFormattedText())];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => HoverTipFactory.FromEnchantment<EightEnchantment>();
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new StringVar("EnchantmentName", ModelDb.Enchantment<Loyalty>().Title.GetFormattedText())];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => HoverTipFactory.FromEnchantment<Loyalty>();
 
     public override async Task AfterObtained()
     {
-        var enchantment = ModelDb.Enchantment<EightEnchantment>();
+        var enchantment = ModelDb.Enchantment<Loyalty>();
         var prefs = new CardSelectorPrefs(CardSelectorPrefs.EnchantSelectionPrompt, 1);
         foreach (var card in await CardSelectCmd.FromDeckForEnchantment(Owner, enchantment, 2, prefs))
         {
-            CardCmd.Enchant<EightEnchantment>(card, 1M);
+            CardCmd.Enchant<Loyalty>(card, 1M);
             CardCmd.Preview(card);
         }
     }
     
     protected override bool RelicAllowedToSpawn(Player owner)
     {
-        return PileType.Deck.GetPile(owner).Cards.Any(ModelDb.Enchantment<EightEnchantment>().CanEnchant);
+        return PileType.Deck.GetPile(owner).Cards.Any(ModelDb.Enchantment<Loyalty>().CanEnchant);
     }
 }

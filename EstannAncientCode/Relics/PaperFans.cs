@@ -49,7 +49,11 @@ public class PaperFans : EstannAncientRelic
     protected override IEnumerable<DynamicVar> CanonicalVars => [new ("Purchase", 1)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [];
 
-    
+    protected override bool RelicAllowedToSpawn(Player owner)
+    {
+        return owner.RunState.GameMode != GameMode.Blitz;
+    }
+
     // map code courtesy of The Brute because I was not gonna bother figuring out how to do this myself.
     // update: i had to bother figuring out how to do it myself. still a decent bit copied though.
     public override Task AfterObtained()

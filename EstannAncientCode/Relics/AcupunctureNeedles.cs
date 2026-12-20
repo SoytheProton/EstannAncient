@@ -20,7 +20,7 @@ public class AcupunctureNeedles : EstannAncientRelic
         RelicRarity.Ancient;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new ("Power", 2M), new CardsVar(1)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WeakPower>(), HoverTipFactory.FromPower<FrailPower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WeakPower>()];
 
     public override decimal ModifyHandDraw(Player player, decimal count)
     {
@@ -44,6 +44,5 @@ public class AcupunctureNeedles : EstannAncientRelic
             return;
         Flash();
         await PowerCmd.Apply<WeakPower>(new ThrowingPlayerChoiceContext(), Owner.Creature, DynamicVars["Power"].BaseValue, Owner.Creature, null);
-        await PowerCmd.Apply<FrailPower>(new ThrowingPlayerChoiceContext(), Owner.Creature, DynamicVars["Power"].BaseValue, Owner.Creature, null);
     }
 }

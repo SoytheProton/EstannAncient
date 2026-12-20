@@ -1,4 +1,5 @@
 ﻿using BaseLib.Utils;
+using EstannAncient.EstannAncientCode.Powers;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Commands;
@@ -13,30 +14,32 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace EstannAncient.EstannAncientCode.Cards;
 
 [Pool(typeof(EventCardPool))]
-public class GungnirImmomage() : EstannAncientCard(1,
+public class GungnirImmomage() : EstannAncientCard(2,
     CardType.Attack, CardRarity.Ancient,
     TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new CalculationBaseVar(12M), new ExtraDamageVar(6M), 
-        new CalculatedDamageVar(ValueProp.Move).WithMultiplier((card, _) => CombatManager.Instance.History.Entries.OfType<CardPlayFinishedEntry>().Count(e => e.HappenedThisTurn(card.CombatState) && e.Actor == card.Owner.Creature)),
-        new PowerVar<WeakPower>(3M)
+        new DamageVar(35M, ValueProp.Move),
+        new PowerVar<VulnerablePower>(3M),
+        new PowerVar<StrengthPower>(6M)
     ];
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WeakPower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VulnerablePower>(), HoverTipFactory.FromPower<StrengthPower>()];
 
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Innate, CardKeyword.Exhaust];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
         await DamageCmd.Attack(DynamicVars.CalculatedDamage).FromCard(this, play).Targeting(play.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
-        await PowerCmd.Apply<WeakPower>(choiceContext, play.Target, DynamicVars.Weak.BaseValue, Owner.Creature, this);
+        await PowerCmd.Apply<VulnerablePower>(choiceContext, play.Target, DynamicVars.Vulnerable.BaseValue, Owner.Creature, this);
+        await PowerCmd.Apply<GungnirImmomagePower>(choiceContext, play.Target, DynamicVars.Strength.BaseValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.ExtraDamage.UpgradeValueBy(2M);
+        DynamicVars.Damage.UpgradeValueBy(10M);
+        DynamicVars.Strength.UpgradeValueBy(3M);
     }
 }

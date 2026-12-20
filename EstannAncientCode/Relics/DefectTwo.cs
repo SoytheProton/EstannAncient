@@ -22,7 +22,7 @@ public class DefectTwo : EstannAncientRelic
         RelicRarity.Ancient;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2), new PowerVar<StrengthPower>(2M)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Dazed>(), HoverTipFactory.FromPower<StrengthPower>(), HoverTipFactory.FromKeyword(CardKeyword.Exhaust)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Dazed>(), HoverTipFactory.FromPower<StrengthPower>()];
 
     public override async Task BeforeHandDraw(
         Player player,
@@ -51,7 +51,6 @@ public class DefectTwo : EstannAncientRelic
         if (card.Owner != Owner || card.Type != CardType.Status || CombatManager.Instance.History.Entries.OfType<CardDrawnEntry>().Count((Func<CardDrawnEntry, bool>) (e => e.HappenedThisTurn(Owner.Creature.CombatState) && e.Actor == Owner.Creature && e.Card.Type == CardType.Status)) > 1)
             return;
         Flash();
-        await CardCmd.Exhaust(choiceContext, card);
         await PowerCmd.Apply<StrengthPower>(choiceContext, Owner.Creature, DynamicVars.Strength.BaseValue, Owner.Creature, null);
     }
 }
