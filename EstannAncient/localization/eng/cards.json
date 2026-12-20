@@ -2,7 +2,7 @@
   "ESTANNANCIENT-GUNGNIR_IMMOMAGE.description": "Deal {Damage:diff()} damage.\nApply {VulnerablePower:diff} [gold]Vulnerable[/gold].\nEnemy loses {StrengthPower:diff} [gold]Strength[/gold] this turn.",
   "ESTANNANCIENT-GUNGNIR_IMMOMAGE.title": "Gungnir Immomage",
 
-  "ESTANNANCIENT-AIR_SHEATHING.description": "Whenever you play an Attack this turn, add its damage to [gold]Expel[/gold] and [gold]Exhaust[/gold] it. [gold]Transform[/gold] this into [gold]{IfUpgraded:show:Expel+|Expel}[/gold] and return it to your [gold]Hand[/gold].",
+  "ESTANNANCIENT-AIR_SHEATHING.description": "Gain {Block:diff()} [gold]Block[/gold].\n[gold]Exhaust[/gold] ALL Attacks in your [gold]Hand[/gold] and add its damage to [gold]Expel[/gold]. [gold]Transform[/gold] this into [gold]{IfUpgraded:show:Expel+|Expel}[/gold] and add it into your [gold]Draw Pile[/gold].",
   "ESTANNANCIENT-AIR_SHEATHING.title": "Air Sheathing",
 
   "ESTANNANCIENT-EXPEL.description": "Deal {Damage:diff()} damage.",

@@ -20,6 +20,8 @@ public class AirSheathing() : EstannAncientCard(2,
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new BlockVar(13M, ValueProp.Move)
     ];
+
+    public override bool GainsBlock => true;
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Expel>(IsUpgraded), HoverTipFactory.FromKeyword(CardKeyword.Exhaust)];
 
