@@ -49,7 +49,40 @@
   "ESTANNANCIENT-IRONCLAD_ONE.flavor": "",
   "ESTANNANCIENT-IRONCLAD_ONE.title": "Ironclad One",
 
+  "ESTANNANCIENT-IRONCLAD_TWO.description": "At the start of your turn, gain [blue]{StrengthPower}[/blue] [gold]Strength[/gold] that turn and reduce this by [blue]1[/blue].",
+  "ESTANNANCIENT-IRONCLAD_TWO.flavor": "",
+  "ESTANNANCIENT-IRONCLAD_TWO.title": "Ironclad Two",
+  
   "ESTANNANCIENT-SILENT_ONE.description": "Upon pickup, [gold]Enchant[/gold] up to [blue]{Cards}[/blue] cards with [purple]{EnchantmentName}[/purple] [blue]{PoisonPower}[/blue].",
   "ESTANNANCIENT-SILENT_ONE.flavor": "",
-  "ESTANNANCIENT-SILENT_ONE.title": "Silent One"
+  "ESTANNANCIENT-SILENT_ONE.title": "Silent One",
+
+  "ESTANNANCIENT-SILENT_TWO.description": "Whenever you discard a Power during your turn, gain [blue]{DexterityPower}[/blue] [gold]Dexterity[/gold].",
+  "ESTANNANCIENT-SILENT_TWO.flavor": "",
+  "ESTANNANCIENT-SILENT_TWO.title": "Silent Two",
+
+  "ESTANNANCIENT-REGENT_ONE.selectionScreenPrompt": "Choose a card to put on top of your Draw Pile.",
+  "ESTANNANCIENT-REGENT_ONE.description": "At the end of your turn, if you spent more {singleStarIcon} than gained, put a card from your [gold]Discard Pile[/gold] on top of your [gold]Draw Pile[/gold]. {InCombat:cond:|\n[color=#b7b7b7](Number represents {singleStarIcon} spent subtracted by {singleStarIcon} gained.)[/color]}",
+  "ESTANNANCIENT-REGENT_ONE.flavor": "",
+  "ESTANNANCIENT-REGENT_ONE.title": "Regent One",
+
+  "ESTANNANCIENT-REGENT_TWO.description": "Whenever you play a card not in your [gold]Deck[/gold], [gold]Forge[/gold] [blue]{Forge}[/blue].",
+  "ESTANNANCIENT-REGENT_TWO.flavor": "",
+  "ESTANNANCIENT-REGENT_TWO.title": "Regent Two",
+
+  "ESTANNANCIENT-NECROBINDER_ONE.description": "Whenever you apply a debuff to an enemy, [gold]Summon[/gold] [blue]{Summon}[/blue].",
+  "ESTANNANCIENT-NECROBINDER_ONE.flavor": "",
+  "ESTANNANCIENT-NECROBINDER_ONE.title": "Necrobinder One",
+
+  "ESTANNANCIENT-NECROBINDER_TWO.description": "Whenever [gold]Osty[/gold] attacks, [gold]Osty[/gold] gains [blue]{StrengthPower}[/blue] [gold]Strength[/gold].",
+  "ESTANNANCIENT-NECROBINDER_TWO.flavor": "",
+  "ESTANNANCIENT-NECROBINDER_TWO.title": "Necrobinder Two",
+
+  "ESTANNANCIENT-DEFECT_ONE.description": "At the start of each combat, [gold]Channel[/gold] [blue]{Repeat}[/blue] [gold]Frost[/gold]. [gold]Frost[/gold] gives [blue]{FrostIncrease}[/blue] additional [gold]Block[/gold].",
+  "ESTANNANCIENT-DEFECT_ONE.flavor": "",
+  "ESTANNANCIENT-DEFECT_ONE.title": "Defect One",
+
+  "ESTANNANCIENT-DEFECT_TWO.description": "At the start of each combat, shuffle [blue]{Cards}[/blue] [gold]Dazed[/gold] into your [gold]Draw Pile[/gold] and [gold]Discard Pile[/gold]. The first time you draw a Status each turn, [gold]Exhaust[/gold] it and gain [blue]{StrengthPower}[/blue] [gold]Strength[/gold].",
+  "ESTANNANCIENT-DEFECT_TWO.flavor": "",
+  "ESTANNANCIENT-DEFECT_TWO.title": "Defect Two"
 }

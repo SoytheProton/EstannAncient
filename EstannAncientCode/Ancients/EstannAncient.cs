@@ -16,24 +16,24 @@ public class EstannAncient : CustomAncientModel
         {
             {
                 ModelDb.Character<Ironclad>().Id,
-                (ModelDb.Relic<IroncladOne>().Id, null)
+                (ModelDb.Relic<IroncladOne>().Id, ModelDb.Relic<IroncladTwo>().Id)
             },
             {
                 ModelDb.Character<Silent>().Id,
-                (ModelDb.Relic<SilentOne>().Id, null)
-            }/*,
+                (ModelDb.Relic<SilentOne>().Id, ModelDb.Relic<SilentTwo>().Id)
+            },
             {
                 ModelDb.Character<Regent>().Id,
-                (ModelDb.Relic<Anchor>().Id, ModelDb.Relic<Anchor>().Id)
+                (ModelDb.Relic<RegentOne>().Id, ModelDb.Relic<RegentTwo>().Id)
             },
             {
                 ModelDb.Character<Necrobinder>().Id,
-                (ModelDb.Relic<Anchor>().Id, ModelDb.Relic<Anchor>().Id)
+                (ModelDb.Relic<NecrobinderOne>().Id, ModelDb.Relic<NecrobinderTwo>().Id)
             },
             {
                 ModelDb.Character<Defect>().Id,
-                (ModelDb.Relic<Anchor>().Id, ModelDb.Relic<Anchor>().Id)
-            }*/
+                (ModelDb.Relic<DefectOne>().Id, ModelDb.Relic<DefectTwo>().Id)
+            }
         };
 
     // First value is Relic, 2nd is character.
@@ -49,7 +49,7 @@ public class EstannAncient : CustomAncientModel
                 foreach (var kv in BaseCharacterRelics)
                 {
                     _characterRelics.Add(kv.Value.Item1, kv.Key);
-                    // _characterRelics.Add(kv.Value.Item2, kv.Key);
+                    _characterRelics.Add(kv.Value.Item2, kv.Key);
                 }
                 foreach (var kv in CustomEstannRelicsExtension.CustomEstannRelics)
                 {
@@ -85,7 +85,7 @@ public class EstannAncient : CustomAncientModel
 
     private WeightedList<AncientOption> MakeCharacterPool()
     {
-        var list = new WeightedList<AncientOption> { /*AncientOption<NameEight>(), AncientOption<AuraCycle>()*/ };
+        var list = new WeightedList<AncientOption> { AncientOption<NameEight>(), AncientOption<AuraCycle>() };
 
         if (Owner == null || IsCanonical)
         {
